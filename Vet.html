@@ -1,0 +1,244 @@
+<html>
+
+<head>
+    <meta charset="UTF-8">
+    <title>Happy Paws</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/css/bootstrap.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/jquery@3.6.1/dist/jquery.slim.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/popper.js@1.16.1/dist/umd/popper.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/js/bootstrap.bundle.min.js"></script>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.1/dist/css/bootstrap.min.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.1/dist/js/bootstrap.bundle.min.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link href="style.css" rel="stylesheet">
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f7f7f7;
+            text-align: center;
+        }
+
+        .banner {
+            position: relative;
+            width: 100%;
+            height: 500px;
+            /* Adjust height as needed */
+            background: url('ph31.webp') no-repeat center center/cover;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .content-box {
+            background: white;
+            width: 60%;
+            margin: -80px auto 20px auto;
+            /* Negative top margin for overlap */
+            padding: 30px;
+            box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.1);
+            border-radius: 10px;
+            position: relative;
+            /* Keeps it above the banner */
+            z-index: 10;
+            /* Ensures it stays above the image */
+        }
+
+
+        h2 {
+            font-size: 26px;
+            font-weight: bold;
+            color: #333;
+        }
+
+        p {
+            font-size: 16px;
+            color: #666;
+        }
+
+        .btn {
+            display: inline-block;
+            background: #ff7300;
+            color: white;
+            padding: 12px 20px;
+            font-size: 16px;
+            font-weight: bold;
+            text-decoration: none;
+            border-radius: 5px;
+            margin-top: 10px;
+        }
+
+        .or {
+            font-style: italic;
+            color: #666;
+            margin: 15px 0;
+        }
+
+        @media (max-width: 768px) {
+            .content-box {
+                width: 90%;
+                padding: 20px;
+            }
+
+            .app-links img {
+                width: 120px;
+            }
+        }
+
+        .container {
+            display: flex;
+            align-items: center;
+            gap: 40px;
+            /* Space between image and text */
+        }
+
+        .text-section {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .text-item {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            /* Space between icon and text */
+            text-align: left;
+        }
+
+        .text-item img {
+            width: 50px;
+            /* Adjust icon size */
+            height: auto;
+        }
+        h1 {
+            text-align: center;
+            font-size: 32px;
+            font-weight: bold;
+        }
+        h2 {
+            text-align: center;
+            font-size: 22px;
+            font-weight: bold;
+        }
+        p {
+            font-size: 16px;
+            color: #333;
+        }
+        .section {
+            max-width: 1200px;
+            margin: 60px auto;
+        }
+        .bold {
+            font-weight: bold;
+        }
+        ul {
+            padding-left: 20px;
+        }
+        li {
+            margin-bottom: 8px;
+        }
+        
+    </style>
+
+</head>
+
+<body data-bs-spy="scroll">
+    <nav class="navbar navbar-expand-sm navbar-dark fixed-top">
+        <div class="container-fluid">
+            <!-- Brand Logo -->
+            <a href="happy_paws_final.html" class="navbar-brand">
+                <img src="logo.png" alt="Happy Paws Logo" class="rounded-pill">
+            </a>
+
+            <!-- Navigation Links -->
+            <ul class="navbar-nav">
+                <li class="nav-item">
+                    <a class="nav-link" href="happy_paws_final.html">
+                        <i class="fas fa-bars"></i> Home
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="blog.html">
+                        <i class="fas fa-newspaper"></i> Blog
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="btn btn-warning text-white" href="login.html">Login</a>
+                </li>
+            </ul>
+        </div>
+    </nav>
+    <div class="banner"></div>
+
+    <div class="content-box">
+        <h2>Book Online Vet Consultation</h2>
+        <p>Book Trusted Veterinary Consultation for Cat or Dog. Text & Video Call Vet Consultation.</p>
+        <a href="vet_form.html" class="btn">Book a Vet Consultation</a>
+
+        <p class="or">OR</p>
+
+        <p>Consult with the Veterinarian faster with our mobile app</p>
+    </div>
+    <div class="container">
+        <img src="ph39.png" alt="Veterinarian with pet">
+        <div class="text-section">
+            <div class="text-item">
+                <img src="ph37.png" alt="Query Icon">
+                <div>
+                    <h3>Submit Your Query</h3>
+                    <p>Have a question about your pet's health, nutrition, or behavior? Submit your query...</p>
+                </div>
+            </div>
+            <div class="text-item">
+                <img src="ph38.png" alt="Pet Details Icon">
+                <div>
+                    <h3>Share Details About Your Pet</h3>
+                    <p>Provide details such as age, breed, and medical history...</p>
+                </div>
+            </div>
+            <div class="text-item">
+                <img src="ph40.png" alt="Response Icon">
+                <div>
+                    <h3>Get a Response from a Veterinarian</h3>
+                    <p>Receive a detailed response or live chat with a licensed veterinarian...</p>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="section">
+        <h1>Introducing Online Vet Consultation at ThePetNest -</h1>
+        <h1>Expert Care at Your Fingertips</h1>
+        <p>Welcome to ThePetNest's Online Vet Consultation service, where expert veterinary care meets the convenience and comfort of your home. In today's fast-paced world, ensuring your pet receives timely and professional healthcare is crucial, but finding the time for a vet visit can be challenging. That's where we step in. ThePetNest, located in the heart of the digital age, offers comprehensive online vet consultations, blending expertise, convenience, and compassion.</p>
+        
+        <h2 class="bold">Immediate Access to Veterinary Care</h2>
+        <p>Whether you're seeking a free vet consultation near me or need an emergency vet consultation, our platform provides immediate access to veterinary professionals. With vet online consult, you can connect with licensed veterinarians ready to assist with your pet's health concerns, offering vets free consultation and advice when you need it most.</p>
+        
+        <h2 class="bold">Comprehensive Online Consultation Services</h2>
+        <p>Our vet consultation service covers a wide range of pet health aspects, from routine inquiries to urgent health concerns. We understand that every moment matters, which is why our 5-minute veterinary consult and vet phone consultation options are designed to offer quick, reliable answers to your pressing questions.</p>
+        <ul>
+            <li><span class="bold">Virtual Vet Consult:</span> A seamless service allowing pet owners to connect with vets via video call, providing a personal touch and enabling vets to visually assess your pet's condition.</li>
+            <li><span class="bold">Emergency Online Vet Consultation:</span> For urgent care needs, our emergency service ensures your pet's health issues are addressed promptly, offering peace of mind in critical situations.</li>
+            <li><span class="bold">Online Dog Consultation Near Me:</span> Our initiative to make pet healthcare accessible includes free initial consultations for dogs, ensuring your furry friend's well-being without immediate costs.</li>
+        </ul>
+        
+        <h2 class="bold">Why Choose HappyPaws Online Vet Consultation?</h2>
+        <ul>
+            <li><span class="bold">Ease of Access:</span> No more worrying about scheduling appointments or travel time; access expert vet care from anywhere, anytime.</li>
+            <li><span class="bold">Expertise at Your Disposal:</span> Our team of experienced veterinarians is equipped to provide comprehensive advice, diagnosis, and treatment plans.</li>
+            <li><span class="bold">Cost-Effective Solutions:</span> With options like free consultation vets and consult vet services, we offer cost-effective alternatives to traditional vet visits.</li>
+            <li><span class="bold">Personalized Care:</span> Tailored advice and treatment options that cater specifically to your pet's needs, ensuring the best possible care.</li>
+        </ul>
+    </div>
+    <div class="footer" id="section3">
+        <p>Follow us on:</p>
+        Instagram: <a href="#" class="text-light"><i class="fab fa-facebook"></i>HappyPaws@2k25</a><br>
+        Facebook: <a href="#" class="text-light"><i class="fab fa-twitter"></i>HappyPaws@2k05</a><br>
+        Youtube: <a href="#" class="text-light"><i class="fab fa-instagram"></i>HappyPaws</a><br>
+        <p>&copy; 2025 Happy Paws. All rights reserved.</p>
+    </div>
+    </body>
+</html>

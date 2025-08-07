@@ -1,0 +1,461 @@
+<html>
+
+<head>
+    <meta charset="UTF-8">
+    <title>Happy Paws</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/css/bootstrap.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/jquery@3.6.1/dist/jquery.slim.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/popper.js@1.16.1/dist/umd/popper.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/js/bootstrap.bundle.min.js"></script>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.1/dist/css/bootstrap.min.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.1/dist/js/bootstrap.bundle.min.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link href="style.css" rel="stylesheet">
+
+    <style>
+        /* General Styles */
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background: #f5f5f5;
+        }
+
+        /* Banner Section */
+
+
+        .content h1 {
+            font-size: 28px;
+            font-weight: bold;
+        }
+
+        /* Navbar Fix */
+        .navbar {
+            position: fixed;
+            /* Keeps it at the top */
+            top: 0;
+            left: 0;
+            width: 100%;
+            background: linear-gradient(to right, #200f0f, #543218);
+            /* Adjust as per your design */
+            z-index: 1000;
+            /* Ensures it stays on top */
+            padding: 15px;
+            box-shadow: 0px 2px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        /* Adjust banner position */
+        .banner {
+            position: relative;
+            width: 100%;
+            height: 400px;
+            background: url('ph21.webp') no-repeat center center/cover;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: black;
+            padding: 500px 20px 20px;
+            /* Added padding to prevent overlap */
+        }
+
+        /* Adjust booking container position */
+        .booking-container {
+            position: relative;
+            z-index: 10;
+            /* Ensures it is above other content */
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.1);
+            width: 600px;
+            margin-top: 20px;
+            /* Push it down further */
+        }
+
+
+        /* Tabs */
+        .service-tabs {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 15px;
+        }
+
+        .tab {
+            flex: 1;
+            padding: 10px;
+            background: lightgray;
+            text-align: center;
+            cursor: pointer;
+            border-radius: 5px;
+            font-size: 14px;
+        }
+
+        .tab.active {
+            background: orange;
+            color: white;
+        }
+
+        /* Form Inputs */
+        form {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .service-options {
+            display: flex;
+            justify-content: space-around;
+            margin-bottom: 15px;
+        }
+
+        label {
+            font-weight: bold;
+        }
+
+        input[type="text"],
+        input[type="date"] {
+            width: 100%;
+            padding: 8px;
+            margin: 5px 0;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+        }
+
+        .search-btn {
+            background: orange;
+            color: white;
+            padding: 10px;
+            border: none;
+            font-size: 18px;
+            cursor: pointer;
+            border-radius: 5px;
+            margin-top: 10px;
+        }
+
+        .search-btn:hover {
+            background: darkorange;
+        }
+
+        .services {
+            text-align: center;
+            padding: 50px 20px;
+            background: #f9f9f9;
+        }
+
+        .services h2 {
+            font-size: 28px;
+            font-weight: bold;
+            margin-bottom: 30px;
+        }
+
+        .service-container {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .service-card {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+            text-align: center;
+            max-width: 300px;
+            transition: transform 0.3s ease-in-out;
+        }
+
+        .service-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .service-card img {
+            width: 80px;
+            height: 80px;
+            margin-bottom: 10px;
+        }
+
+        .service-card h3 {
+            font-size: 20px;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+
+        .service-card p {
+            font-size: 14px;
+            color: #555;
+        }
+
+        h2 {
+            font-size: 28px;
+            font-weight: bold;
+            margin-bottom: 20px;
+        }
+
+        .card-container {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .card {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            max-width: 300px;
+            text-align: center;
+        }
+
+        .card img {
+            display: block;
+            margin: 0 auto;
+            /* Centers the image horizontally */
+            width: 80px;
+            /* Adjust size if needed */
+            height: auto;
+        }
+
+        .card h3 {
+            font-size: 20px;
+            margin-bottom: 10px;
+        }
+
+        .card p {
+            font-size: 14px;
+            color: #555;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 300px auto 70px auto; /*top left bottom right*/
+            /* Increased top margin */
+        }
+
+        @media (max-width: 768px) {
+            .card-container {
+                flex-direction: column;
+                align-items: center;
+            }
+        }
+        .pet-care-section {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            max-width: 1200px;
+            margin: 10px auto;
+        }
+
+        .pet-care-text {
+            max-width: 50%;
+        }
+
+        .pet-care-text h2 {
+            font-size: 2rem;
+            font-weight: bold;
+            color: #222;
+            margin-bottom: 15px;
+        }
+
+        .pet-care-text ul {
+            list-style: none;
+            margin-bottom: 20px;
+        }
+
+        .pet-care-text ul li {
+            font-size: 1rem;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+        }
+
+        .pet-care-text ul li::before {
+            content: "✔";
+            color: #007bff;
+            font-size: 1.2rem;
+            margin-right: 10px;
+        }
+
+        .btn {
+            background-color: #ff7f2a;
+            color: white;
+            padding: 12px 20px;
+            font-size: 1rem;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .pet-care-image img {
+            max-width: 450px;
+            height: auto;
+        }
+
+        @media (max-width: 900px) {
+            .pet-care-section {
+                flex-direction: column;
+                text-align: center;
+            }
+            .pet-care-text {
+                max-width: 100%;
+            }
+            .pet-care-image img {
+                max-width: 100%;
+            }
+        }
+    </style>
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+            document.querySelectorAll(".tab").forEach(tab => {
+                tab.addEventListener("click", function () {
+                    document.querySelectorAll(".tab").forEach(t => t.classList.remove("active"));
+                    this.classList.add("active");
+                });
+            });
+
+            document.getElementById("bookingForm").addEventListener("submit", function (event) {
+                event.preventDefault(); // Prevent form submission
+
+                let location = document.getElementById("location").value.trim();
+                let checkInDate = document.getElementById("checkInDate").value;
+                let checkOutDate = document.getElementById("checkOutDate").value;
+                let selectedServices = document.querySelectorAll("input[name='service']:checked");
+
+                if (!location || !checkInDate || !checkOutDate || selectedServices.length === 0) {
+                    alert("Please fill in all required fields and select at least one service.");
+                    return;
+                }
+
+                alert(`Booking successfully submitted!
+        
+        Booking Details:
+        Location: ${location}
+        Check-In Date: ${checkInDate}
+        Check-Out Date: ${checkOutDate}
+        Services: ${Array.from(selectedServices).map(s => s.value).join(", ")}
+        `);
+            });
+        });
+
+    </script>
+
+</head>
+
+<body data-bs-spy="scroll">
+    <nav class="navbar navbar-expand-sm navbar-dark fixed-top">
+        <div class="container-fluid">
+            <!-- Brand Logo -->
+            <a href="happy_paws_final.html" class="navbar-brand">
+                <img src="logo.png" alt="Happy Paws Logo" class="rounded-pill">
+            </a>
+
+            <!-- Navigation Links -->
+            <ul class="navbar-nav">
+                <li class="nav-item">
+                    <a class="nav-link" href="happy_paws_final.html">
+                        <i class="fas fa-bars"></i> Home
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="blog.html">
+                        <i class="fas fa-newspaper"></i> Blog
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="btn btn-warning text-white" href="login.html">Login</a>
+                </li>
+            </ul>
+        </div>
+    </nav>
+    <div class="banner">
+        <div class="content">
+            <h1 style="color:black">Book Trusted Pet Boarding & Pet Sitting Service</h1>
+            <p>Your Pet's Home Away from Home</p>
+
+            <div class="booking-container">
+                <!-- Service Tabs -->
+                <div class="service-tabs">
+                    <div class="tab active" id="overnight">
+                        Overnight
+                    </div>
+                    <div class="tab" id="daycare">
+                        Daycare
+                    </div>
+                </div>
+
+                <!-- Booking Form -->
+                <form id="bookingForm">
+                    <div class="service-options">
+                        <label><input type="checkbox" name="service" value="boarding"> Pet Boarding</label>
+                        <label><input type="checkbox" name="service" value="hosting"> Pet Hosting</label>
+                        <label><input type="checkbox" name="service" value="sitting"> Pet Sitting</label>
+                    </div>
+
+                    <label>Your Location</label>
+                    <input type="text" id="location" placeholder="Search Your Locality">
+
+                    <div class="date-picker">
+                        <div>
+                            <label>Check-In Date</label>
+                            <input type="date" id="checkInDate">
+                        </div>
+                        <div>
+                            <label>Check-Out Date</label>
+                            <input type="date" id="checkOutDate">
+                        </div>
+                    </div>
+                    <button type="submit" class="search-btn">Submit</button>
+                </form>
+            </div>
+        </div>
+    </div>
+    <div class="container">
+        <h2 style="text-align: center;">Comprehensive Care for every Dog and Cat</h2>
+        <div class="card-container">
+            <div class="card">
+                <img src="ph33.png" alt="Pet Boarding">
+                <h3>Pet Boarding</h3>
+                <p>Providing exceptional care at our pet boarding facility, where pets discover a home away from home.
+                </p>
+            </div>
+            <div class="card">
+                <img src="ph34.png" alt="Pet Hosting">
+                <h3>Pet Hosting</h3>
+                <p>Your pets enjoy a delightful stay at a warm, inviting home with a cozy, home-like atmosphere.</p>
+            </div>
+            <div class="card">
+                <img src="ph35.png" alt="Pet Sitting">
+                <h3>Pet Sitting</h3>
+                <p>Dedicated care in your own home, ensuring pets receive attention while staying in familiar
+                    surroundings.</p>
+            </div>
+        </div>
+    </div>
+    <section class="pet-care-section">
+        <div class="pet-care-text">
+            <h2>Book top-notch pet care anytime, anywhere</h2>
+            <ul>
+                <li>All pet boarders and sitters undergo thorough screening & background check</li>
+                <li>Every pet boarder and sitter provides a comprehensive profile and personal details</li>
+                <li>Every pet boarder and sitter is accredited and verified by our team of professionals</li>
+            </ul>
+            <a href="#" class="btn">Find and book a Pet Sitter</a>
+        </div>
+        <div class="pet-care-image">
+            <img src="ph36.png" alt="Pet Care">
+        </div>
+    </section>
+    <div class="footer" id="section3">
+        <p>Follow us on:</p>
+        Instagram: <a href="#" class="text-light"><i class="fab fa-facebook"></i>HappyPaws@2k25</a><br>
+        Facebook: <a href="#" class="text-light"><i class="fab fa-twitter"></i>HappyPaws@2k05</a><br>
+        Youtube: <a href="#" class="text-light"><i class="fab fa-instagram"></i>HappyPaws</a><br>
+        <p>&copy; 2025 Happy Paws. All rights reserved.</p>
+    </div>
+</body>
+
+</html>

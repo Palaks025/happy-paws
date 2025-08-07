@@ -1,0 +1,29 @@
+SYNTAX :
+1. var expr=require("express")
+    var app=expr()
+2. app.method(path,callback)
+3. res.set("content-type",mime type)
+4. res.write()
+5. res.send()
+6. app.listen(port,callback{this is optional})
+
+RESPOSE HANDLING :
+-> res.end()
+-> res.json()
+-> res.send()
+-> res.redirect(path{redirects on another page})
+-> res.sendFile(){opens static file as a response on browser}
+
+Link HTML,CSS,js
+syntax : 
+express.static(path) ->serves static files from specified path
+app.use ->built-in middleware.binds the files
+for eg: app.use(express.static(path))
+
+Get Method 
+
+Post Method 
+express.urlencoded({extended: }) --> by defualt it is true
+
+Middleware 
+This is to avoid an unauthorised person to login into a site which he/she is not suppose to login hahahaha

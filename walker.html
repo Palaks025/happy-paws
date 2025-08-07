@@ -1,0 +1,365 @@
+<html>
+
+<head>
+    <meta charset="UTF-8">
+    <title>Happy Paws</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/css/bootstrap.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/jquery@3.6.1/dist/jquery.slim.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/popper.js@1.16.1/dist/umd/popper.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/js/bootstrap.bundle.min.js"></script>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.1/dist/css/bootstrap.min.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.1/dist/js/bootstrap.bundle.min.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link href="style.css" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+        }
+
+        .hero {
+            position: relative;
+            width: 100%;
+            height: 100vh;
+            background: url('ph22.jpg') no-repeat center center/cover;
+            display: flex;
+            align-items: center;
+            padding: 50px;
+        }
+
+        .overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+        }
+
+        .content {
+            position: relative;
+            max-width: 600px;
+            color: white;
+            z-index: 2;
+        }
+
+        h1 {
+            font-size: 36px;
+            margin-bottom: 10px;
+        }
+
+        p {
+            font-size: 18px;
+            margin-bottom: 20px;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 12px 24px;
+            background: orange;
+            color: white;
+            font-size: 18px;
+            text-decoration: none;
+            border-radius: 5px;
+        }
+        .wave {
+            position: absolute;
+            bottom: 0;
+            width: 100%;
+            left: 0;
+        }
+        h2 {
+            font-size: 28px;
+            font-weight: bold;
+            margin-bottom: 30px;
+            color: #333;
+        }
+        .steps-container {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            flex-wrap: wrap;
+        }
+        .step-card {
+            background: white;
+            padding: 20px;
+            width: 280px;
+            border-radius: 15px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease;
+        }
+        .step-card:hover {
+            transform: translateY(-5px);
+        }
+        .step-icon {
+            width: 80px;
+            height: 80px;
+            background: #ffe4c4;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 15px;
+        }
+        .step-icon img {
+            width: 50px;
+        }
+        .step-title {
+            font-size: 18px;
+            font-weight: bold;
+            margin-bottom: 10px;
+            color: #333;
+        }
+        .step-description {
+            font-size: 14px;
+            color: #666;
+        }
+        .container {
+            max-width: 900px;
+            margin: 40px auto;
+            text-align: center;
+        }
+
+        h2 {
+            font-size: 28px;
+            font-weight: bold;
+            color: #333;
+        }
+
+        .features {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 40px;
+            margin-top: 20px;
+        }
+
+        .feature {
+            display: flex;
+            align-items: center;
+            text-align: left;
+        }
+
+        .feature img {
+            width: 50px;
+            height: 50px;
+            margin-right: 15px;
+        }
+
+        .feature h3 {
+            font-size: 18px;
+            color: #333;
+            margin: 0;
+        }
+
+        .feature p {
+            font-size: 14px;
+            color: #666;
+            margin: 5px 0 0;
+        }
+        .container {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            max-width: 1000px;
+            margin: 50px auto;
+            padding: 20px;
+        }
+        .image-container {
+            position: relative;
+            width: 40%;
+        }
+
+        .image-container img {
+            width: 100%;
+            border-radius: 50% 50% 0 0;
+            background-color: #d0d4ff;
+            padding: 10px;
+        }
+
+        .text-container {
+            width: 55%;
+            margin-left: 40px;
+        }
+
+        .text-container h2 {
+            font-size: 26px;
+            font-weight: bold;
+            color: #333;
+        }
+
+        .text-container p {
+            font-size: 16px;
+            color: #666;
+            line-height: 1.6;
+        }
+
+        @media (max-width: 768px) {
+            .features {
+                grid-template-columns: 1fr;
+            }
+
+            .feature {
+                text-align: center;
+                flex-direction: column;
+            }
+
+            .feature img {
+                margin-bottom: 10px;
+            }
+            .container {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .image-container, .text-container {
+                width: 90%;
+                margin: 0;
+            }
+
+            .text-container {
+                margin-top: 20px;
+            }
+        }
+    </style>
+
+</head>
+
+<body data-bs-spy="scroll">
+    <nav class="navbar navbar-expand-sm navbar-dark fixed-top">
+        <div class="container-fluid">
+            <!-- Brand Logo -->
+            <a href="happy_paws_final.html" class="navbar-brand">
+                <img src="logo.png" alt="Happy Paws Logo" class="rounded-pill">
+            </a>
+
+            <!-- Navigation Links -->
+            <ul class="navbar-nav">
+                <li class="nav-item">
+                    <a class="nav-link" href="happy_paws_final.html">
+                        <i class="fas fa-bars"></i> Home
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="blog.html">
+                        <i class="fas fa-newspaper"></i> Blog
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="btn btn-warning text-white" href="login.html">Login</a>
+                </li>
+            </ul>
+        </div>
+    </nav>
+    <section class="hero">
+        <div class="overlay"></div>
+        <div class="content">
+            <h1>Book trusted, local, 5-star dog walkers in your neighborhood</h1>
+            <p>Personalized care for your dog</p>
+            <a href="walker_form.html" class="btn">Book a dog walk</a>
+        </div>
+        <svg class="wave" viewBox="0 0 1440 320" xmlns="http://www.w3.org/2000/svg">
+            <path fill="#fff" fill-opacity="1" d="M0,288L48,272C96,256,192,224,288,197.3C384,171,480,149,576,138.7C672,128,768,128,864,144C960,160,1056,192,1152,197.3C1248,203,1344,181,1392,170.7L1440,160L1440,320L0,320Z"></path>
+        </svg>
+    </section>
+    <h2 style="text-align: center;">How to book a dog walk with HappyPaws!</h2>
+
+    <div class="steps-container">
+        <div class="step-card">
+            <div class="step-icon">
+                <img src="https://cdn-icons-png.flaticon.com/128/747/747310.png" alt="Schedule">
+            </div>
+            <div class="step-title" style="text-align: center;">Set your schedule</div>
+            <div class="step-description">Scheduled dog walks, select the date and time that best suits your dog's needs.</div>
+        </div>
+
+        <div class="step-card">
+            <div class="step-icon">
+                <img src="https://cdn-icons-png.flaticon.com/128/1077/1077114.png" alt="Walk Info">
+            </div>
+            <div class="step-title" style="text-align: center;">Select walk info</div>
+            <div class="step-description">Choose between a 25-minute or 60-minute GPS-tracked walks for your dog.</div>
+        </div>
+
+        <div class="step-card">
+            <div class="step-icon">
+                <img src="https://cdn-icons-png.flaticon.com/128/1057/1057454.png" alt="Follow">
+            </div>
+            <div class="step-title" style="text-align: center;">Follow all</div>
+            <div class="step-description">Get live updates about your dog's walks such as pictures and video updates on the path.</div>
+        </div>
+    </div>
+    <div class="container">
+        <h2>Why use HappyPaws! to get your dog walked?</h2>
+        
+        <div class="features">
+            <div class="feature">
+                <img src="ph23.png" alt="Cashless Payments" style="width: 70px;height: 70px;">
+                <div>
+                    <h3>Cashless Payments</h3>
+                    <p>Pay securely online—no cash or checks required. Your dog walker automatically gets paid after the completion of their walk.</p>
+                </div>
+            </div>
+
+            <div class="feature">
+                <img src="ph24.png" alt="ThePetNest Guarantee" style="width: 70px;height: 70px;">
+                <div>
+                    <h3>HappyPaws Guarantee</h3>
+                    <p>Safety is at the heart of what we do. Every booking made through HappyPaws is backed by the HappyPaws Guarantee.</p>
+                </div>
+            </div>
+
+            <div class="feature">
+                <img src="ph25.png" alt="Booking Protection" style="width: 70px;height: 70px;">
+                <div>
+                    <h3>Booking Protection</h3>
+                    <p>It doesn't happen often, but if your dog walker has to cancel at the last minute, we’ll work with you to find another one.</p>
+                </div>
+            </div>
+
+            <div class="feature">
+                <img src="ph26.png" alt="24X7 Support" style="width: 70px;height: 70px;">
+                <div>
+                    <h3>24X7 World-class Support</h3>
+                    <p>We’re pet-friendly, knowledgeable, and total pet fanatics. You can get in touch with us anytime.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="container">
+        <div class="image-container">
+            <img src="ph27.jpg" alt="Dog with Glasses">
+        </div>
+        <div class="text-container">
+            <h2>When nature calls, dog walkers on <br><strong>HappyPaws answer</strong></h2>
+            <p>
+                You can't always predict a super busy day, but you can anticipate your dog's needs.
+                Instead of rushing home, book a dog walker to give your dog a 25- or 60-minute dog walk.
+            </p>
+            <p>
+                Our team of experienced and caring dog walkers is here to ensure that your dog gets the 
+                exercise and socialization they need to stay healthy and happy.
+            </p>
+            <p>
+                Dog Walkers are also trained in basic pet first aid and can handle any unexpected 
+                situations that may arise. We pride ourselves on providing reliable, trustworthy, and 
+                professional service.
+            </p>
+        </div>
+    </div>
+    <div class="footer" id="section3">
+        <p>Follow us on:</p>
+        Instagram: <a href="#" class="text-light"><i class="fab fa-facebook"></i>HappyPaws@2k25</a><br>
+        Facebook: <a href="#" class="text-light"><i class="fab fa-twitter"></i>HappyPaws@2k05</a><br>
+        Youtube: <a href="#" class="text-light"><i class="fab fa-instagram"></i>HappyPaws</a><br>
+        <p>&copy; 2025 Happy Paws. All rights reserved.</p>
+    </div>
+    
+    </body>
+
+</html>
